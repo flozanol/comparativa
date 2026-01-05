@@ -1,118 +1,302 @@
-# 🏎️ Comparativa Exhaustiva de SUVs: GWM vs. BYD vs. Geely (México 2025-2026)
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparativa SUVs México 2025-2026 | GWM vs BYD vs Geely</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg: #f8fafc;
+            --text: #1e293b;
+            --card-bg: #ffffff;
+            --gold: #f59e0b;
+            --silver: #64748b;
+            --bronze: #78350f;
+        }
 
-Este repositorio contiene un análisis técnico y comercial detallado basado en las fichas técnicas oficiales de los siguientes vehículos:
-* **Haval Jolion Active** (Gasolina)
-* **BYD Song Pro DM-i** (PHEV)
-* **BYD Song Plus DM-i** (PHEV)
-* **Geely EX5 EM-i** (PHEV)
-* **Geely EX5** (100% Eléctrica)
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg);
+            margin: 0;
+            padding: 20px;
+        }
 
-> **Nota del Experto:** Esta comparativa destaca la agresiva competencia en el segmento de C-SUVs en México, donde la tecnología Híbrida Enchufable (PHEV) está desplazando a la combustión tradicional mediante precios competitivos y mayores prestaciones.
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
 
----
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
 
-## 📊 Tabla Resumen de Mercado (El "Big Picture")
+        h1 { margin: 0; font-size: 2.5rem; }
+        h2 { border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-top: 40px; color: #0f172a; }
+        h3 { color: #334155; margin-top: 25px; }
 
-| Modelo | Tecnología | Precio Aprox. (MXN)* | Potencia Comb. | 0-100 km/h | Rango EV (NEDC) | Pantalla |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Haval Jolion (Active)** | Gasolina (ICE) | ~$399,900 - $434,200 | 148 HP | 10.7 s | N/A | 10.25" |
-| **Geely EX5 EM-i** | PHEV | $569,990 (GL) | **259 HP** | **6.9 s** | **105 km** | 15.4" |
-| **BYD Song Pro** | PHEV | $599,880 | 220 HP | 8.3 s | 71 km | 12.8" |
-| **BYD Song Plus** | PHEV | $778,800 | 236 HP | 8.3 s | **105 km** | **15.6"** |
-| **Geely EX5 (EV)** | Eléctrico (BEV) | $699,990 | 214 HP | 7.1 s | 470 km (Total) | 15.4" |
+        /* Estilos de Tabla */
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
 
-*\*Precios estimados a Enero 2026 basados en listas públicas y versiones de entrada.*
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            min-width: 800px; /* Para forzar scroll en móviles */
+        }
 
----
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
 
-## 🔍 Análisis Profundo por Modelo
+        th {
+            background-color: #f1f5f9;
+            font-weight: 700;
+            color: #334155;
+        }
 
-### 1. Haval Jolion Active (GWM)
-**El contendiente de combustión.**
-Aunque es la opción más económica de la lista, compite en desventaja tecnológica contra los PHEV. Es una SUV de entrada sólida para quienes aún no desean electrificación.
+        tr:hover { background-color: #f8fafc; }
 
-* **Motor:** 1.5L Turbo (148 HP / 162 lb-pie).
-* **Transmisión:** 7DCT (Doble Embrague).
-* **Dimensiones:** 4,472 mm de largo (La más compacta del grupo).
-* **Seguridad:** 6 bolsas de aire, frenos de disco en las 4 ruedas, control de estabilidad (ESC).
-* **Puntos Fuertes:** Precio accesible, conectividad CarPlay/Android Auto, diseño probado.
-* **Puntos Débiles:** Consumo de combustible (13.6 km/l en ciudad) muy inferior a sus rivales híbridos; menor potencia.
-* *Fuente:*
+        /* Estilos de Tarjetas para los Autos */
+        .car-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            border-left: 5px solid var(--primary);
+        }
 
-### 2. BYD Song Pro DM-i
-**El equilibrio valor/precio.**
-BYD ataca el corazón del segmento con una propuesta híbrida enchufable que cuesta casi lo mismo que las versiones tope de gama de gasolina de otras marcas.
+        .specs-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
 
-* **Motor:** 1.5L Atmosférico + Motor Eléctrico (220 HP combinados).
-* **Batería:** 12.9 kWh (Blade Battery).
-* **Rango EV:** 71 km.
-* **Consumo:** Hasta 22.7 km/l combinado (con batería cargada).
-* **Tecnología:** Pantalla giratoria de 12.8", NFC Key, interior bitono.
-* **Ventaja Competitiva:** Es la puerta de entrada a la tecnología DM-i de BYD. Ofrece suspensión trasera Multi-Link, superando a la barra de torsión de la Jolion.
-* *Fuente:*
+        .specs-list div { font-weight: 500; }
+        .highlight { font-weight: bold; color: var(--primary); }
 
-### 3. Geely EX5 EM-i (PHEV)
-**El "Game Changer" (Mejor relación Potencia/Precio).**
-Geely ha lanzado este modelo específicamente para desbancar a la BYD Song Pro, ofreciendo más potencia, más rango eléctrico y un precio de entrada más bajo.
+        /* Veredicto */
+        .verdict-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
 
-* **Motor:** 1.5L + Motor Eléctrico (Sistema 11-in-1).
-* **Potencia Brutal:** **259 HP** y 262 Nm de torque eléctrico.
-* **Rango EV:** **105 km**, superando a la Song Pro y empatando con la Song Plus (que es mucho más cara).
-* **Diseño:** Más futurista ("Starship design"), con manijas retráctiles y sistema de sonido *Flyme Sound* (en versión tope).
-* **Dato Clave:** Su aceleración de 0-100 km/h en 6.9s la hace la más rápida de las híbridas comparadas.
-* *Fuente:*
+        .icon { font-size: 1.5rem; min-width: 40px; text-align: center; }
+        .gold { border-left: 5px solid var(--gold); }
+        .silver { border-left: 5px solid var(--silver); }
+        .bronze { border-left: 5px solid var(--bronze); }
 
-### 4. BYD Song Plus DM-i
-**La opción Premium.**
-Se posiciona un escalón arriba por tamaño y acabados. Es un vehículo más largo y ancho, enfocado en el confort superior.
+        .note {
+            font-size: 0.85rem;
+            color: #64748b;
+            text-align: center;
+            margin-top: 50px;
+            font-style: italic;
+        }
 
-* **Motor:** 1.5L Turbo + Motor Eléctrico (236 HP combinados).
-* **Batería:** 18.3 kWh (Mayor capacidad que la Song Pro).
-* **Dimensiones:** 4,775 mm de largo (La más grande de la comparativa).
-* **Equipamiento:** Pantalla masiva de 15.6", sistema de audio Infinity, asientos ventilados/calefactados.
-* **Target:** Usuario que busca espacio de segmento C superior y acabados de lujo, dispuesto a pagar casi $200k más que por una Song Pro o Geely EX5.
-* *Fuente:*
+        /* Badge de Tecnología */
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .bg-phev { background-color: #dbeafe; color: #1e40af; }
+        .bg-ev { background-color: #dcfce7; color: #166534; }
+        .bg-gas { background-color: #fee2e2; color: #991b1b; }
 
-### 5. Geely EX5 (EV - 100% Eléctrica)
-**La alternativa Pure Electric.**
-Para quien está listo para dejar la gasolina por completo. Comparte plataforma con la EM-i pero con propulsión puramente a baterías.
+    </style>
+</head>
+<body>
 
-* **Motor:** Eléctrico de 160 kW (**214 HP**) y 320 Nm de torque inmediato.
-* **Batería:** 60.22 kWh (LFP).
-* **Rango:** 470 km (NEDC).
-* **Carga:** Acepta carga rápida DC (30% a 80% en 20 min).
-* **Diferenciador:** Curiosamente, esta versión eléctrica es ligeramente más corta (4,615 mm) que su hermana híbrida (4,740 mm), probablemente por diferencias en parachoques y diseño frontal.
-* *Fuente:*
+<div class="container">
+    <header>
+        <h1>🏎️ Comparativa de SUVs 2026</h1>
+        <p>GWM vs. BYD vs. Geely | Mercado Mexicano</p>
+    </header>
 
----
+    <p>Este reporte técnico analiza la agresiva competencia en el segmento de C-SUVs en México, donde la tecnología Híbrida Enchufable (PHEV) está desplazando a la combustión tradicional.</p>
 
-## 📐 Comparativa de Dimensiones
+    <h2>📊 Tabla Resumen de Mercado ("The Big Picture")</h2>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Modelo</th>
+                    <th>Tecnología</th>
+                    <th>Precio Aprox. (MXN)*</th>
+                    <th>Potencia</th>
+                    <th>0-100 km/h</th>
+                    <th>Rango EV</th>
+                    <th>Pantalla</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Haval Jolion</strong></td>
+                    <td><span class="badge bg-gas">Gasolina</span></td>
+                    <td>~$399k - $434k</td>
+                    <td>148 HP</td>
+                    <td>10.7 s</td>
+                    <td>N/A</td>
+                    <td>10.25"</td>
+                </tr>
+                <tr>
+                    <td><strong>Geely EX5 EM-i</strong></td>
+                    <td><span class="badge bg-phev">PHEV</span></td>
+                    <td>$569,990</td>
+                    <td class="highlight">259 HP</td>
+                    <td class="highlight">6.9 s</td>
+                    <td>105 km</td>
+                    <td>15.4"</td>
+                </tr>
+                <tr>
+                    <td><strong>BYD Song Pro</strong></td>
+                    <td><span class="badge bg-phev">PHEV</span></td>
+                    <td>$599,880</td>
+                    <td>220 HP</td>
+                    <td>8.3 s</td>
+                    <td>71 km</td>
+                    <td>12.8"</td>
+                </tr>
+                <tr>
+                    <td><strong>BYD Song Plus</strong></td>
+                    <td><span class="badge bg-phev">PHEV</span></td>
+                    <td>$778,800</td>
+                    <td>236 HP</td>
+                    <td>8.3 s</td>
+                    <td class="highlight">105 km</td>
+                    <td class="highlight">15.6"</td>
+                </tr>
+                <tr>
+                    <td><strong>Geely EX5 EV</strong></td>
+                    <td><span class="badge bg-ev">Eléctrico</span></td>
+                    <td>$699,990</td>
+                    <td>214 HP</td>
+                    <td>7.1 s</td>
+                    <td>470 km (Tot)</td>
+                    <td>15.4"</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 
-| Modelo | Largo (mm) | Ancho (mm) | Alto (mm) | Distancia Ejes (mm) | Cajuela (L) |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Haval Jolion** | 4,472 | 1,874 | 1,626 | 2,700 | 450 |
-| **BYD Song Pro** | 4,738 | 1,860 | 1,710 | 2,712 | N/D |
-| **Geely EX5 EM-i**| 4,740 | 1,905 | 1,685 | 2,755 | 428 |
-| **BYD Song Plus** | **4,775** | 1,890 | 1,670 | **2,765** | 574 |
-| **Geely EX5 EV** | 4,615 | 1,901 | 1,670 | 2,750 | 461 |
+    <h2>🔍 Análisis Profundo por Modelo</h2>
 
-> **Observación:** BYD Song Plus y Geely EX5 EM-i ofrecen las plataformas más grandes, lo que se traduce en mayor espacio para piernas en la segunda fila. La Haval Jolion pertenece a un sub-segmento más pequeño.
+    <div class="car-card">
+        <h3>1. Haval Jolion Active (GWM)</h3>
+        <p><strong>El contendiente de combustión.</strong> Aunque es la opción más económica, compite en desventaja tecnológica. Es una SUV de entrada sólida para quienes aún no desean electrificación.</p>
+        <div class="specs-list">
+            <div>⚙️ Motor: 1.5L Turbo (148 HP)</div>
+            <div>🕹️ Transmisión: 7DCT</div>
+            <div>⛽ Consumo: 13.6 km/l (Ciudad)</div>
+            <div>📏 Largo: 4,472 mm</div>
+        </div>
+        <p><em>Puntos Fuertes:</em> Precio accesible, CarPlay/Android Auto.</p>
+    </div>
 
----
+    <div class="car-card">
+        <h3>2. BYD Song Pro DM-i</h3>
+        <p><strong>El equilibrio valor/precio.</strong> BYD ataca el corazón del segmento. Es la puerta de entrada a la tecnología DM-i con suspensión trasera Multi-Link.</p>
+        <div class="specs-list">
+            <div>⚙️ Potencia: 220 HP (Comb)</div>
+            <div>🔋 Batería: 12.9 kWh</div>
+            <div>⚡ Rango EV: 71 km</div>
+            <div>📺 Pantalla: 12.8" Giratoria</div>
+        </div>
+        <p><em>Ventaja:</em> Excelente consumo y manejo superior a la Jolion.</p>
+    </div>
 
-## 🏆 Veredicto del Experto
+    <div class="car-card">
+        <h3>3. Geely EX5 EM-i (PHEV)</h3>
+        <p><strong>El "Game Changer".</strong> La mejor relación Potencia/Precio del mercado actual. Más rápida y con más rango que la Song Pro por menos dinero.</p>
+        <div class="specs-list">
+            <div>🚀 Potencia: 259 HP</div>
+            <div>⏱️ 0-100 km/h: 6.9 s</div>
+            <div>⚡ Rango EV: 105 km</div>
+            <div>🎵 Audio: Flyme Sound</div>
+        </div>
+        <p><em>Diseño:</em> Estilo "Starship" futurista con manijas retráctiles.</p>
+    </div>
 
-### 🥇 Ganador por Valor (Value for Money): **Geely EX5 EM-i**
-Rompe el mercado al ofrecer **259 HP** y **105 km de rango eléctrico** por un precio inicial debajo de los $570k. Supera técnicamente a la BYD Song Pro en potencia y rango por un precio menor.
+    <div class="car-card">
+        <h3>4. BYD Song Plus DM-i</h3>
+        <p><strong>La opción Premium.</strong> Un escalón arriba en tamaño y acabados. Enfocada en confort superior y lujo.</p>
+        <div class="specs-list">
+            <div>📏 Largo: 4,775 mm (La más grande)</div>
+            <div>🔋 Batería: 18.3 kWh</div>
+            <div>💺 Extras: Asientos ventilados</div>
+            <div>🔊 Audio: Infinity</div>
+        </div>
+    </div>
 
-### 🥈 La Compra Racional Probada: **BYD Song Pro**
-Sigue siendo una opción excelente respaldada por la madurez de la tecnología *DM-i* de BYD y una red de distribuidores en rápida expansión. Si la confianza en la marca pesa más que la ficha técnica bruta, esta es la opción.
+    <div class="car-card">
+        <h3>5. Geely EX5 (EV - 100% Eléctrica)</h3>
+        <p><strong>La alternativa Pure Electric.</strong> Para dejar la gasolina por completo. Carga rápida del 30 al 80% en 20 minutos.</p>
+        <div class="specs-list">
+            <div>⚡ Motor: 214 HP / 320 Nm</div>
+            <div>🔋 Batería: 60.22 kWh (LFP)</div>
+            <div>🗺️ Rango: 470 km (NEDC)</div>
+        </div>
+    </div>
 
-### 🥉 Mejor Primer Auto: **Haval Jolion**
-Si el presupuesto está estrictamente limitado a los $400k - $450k, la Jolion ofrece un equipamiento muy completo para su precio, aunque el consumo de gasolina será un costo operativo mayor a largo plazo comparado con los híbridos.
+    <h2>🏆 Veredicto del Experto</h2>
 
-### 💎 El Capricho Premium: **BYD Song Plus**
-Si el presupuesto lo permite, ofrece la mejor experiencia de cabina, mejor sistema de audio y mayor presencia física en la calle, aunque la diferencia de precio contra la Geely EX5 EM-i es difícil de justificar solo con specs.
+    <div class="verdict-box gold">
+        <div class="icon">🥇</div>
+        <div>
+            <strong>Ganador por Valor (Value for Money): Geely EX5 EM-i</strong>
+            <p>Rompe el mercado con 259 HP y 105 km de rango eléctrico por debajo de los $570k. Técnicamente superior en papel.</p>
+        </div>
+    </div>
 
----
-*Información extraída de fichas técnicas oficiales GWM, BYD y Geely México (2025-2026).*
+    <div class="verdict-box silver">
+        <div class="icon">🥈</div>
+        <div>
+            <strong>Compra Racional Probada: BYD Song Pro</strong>
+            <p>Respaldada por la madurez de la tecnología DM-i y la red de BYD. La opción segura.</p>
+        </div>
+    </div>
+
+    <div class="verdict-box bronze">
+        <div class="icon">🥉</div>
+        <div>
+            <strong>Mejor Primer Auto: Haval Jolion</strong>
+            <p>Si el presupuesto es estricto ($400k), ofrece buen equipamiento, aunque mayor consumo de gasolina.</p>
+        </div>
+    </div>
+
+    <p class="note">*Precios estimados a Enero 2026 y especificaciones basadas en fichas técnicas oficiales.</p>
+</div>
+
+</body>
+</html>
